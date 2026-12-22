@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'catalog',
     'cart',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -81,14 +82,14 @@ WSGI_APPLICATION = 'RonaldoShop.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'mssql',
-        'NAME': os.getenv('DB_NAME'),
-        'USER': os.getenv('DB_USER'),
-        'PASSWORD': os.getenv('DB_PASSWORD'),
-        'HOST': os.getenv('DB_HOST', 'localhost'),
-        'PORT': os.getenv('DB_PORT', '1433'),
+        'NAME': os.getenv('MSSQL_DB', 'ronaldashop'),
+        'USER': os.getenv('MSSQL_USER', 'ronaldashop_user'),
+        'PASSWORD': os.getenv('MSSQL_PASSWORD', 'ronaldashop_password'),
+        'HOST': os.getenv('MSSQL_HOST', 'localhost'),
+        'PORT': os.getenv('MSSQL_PORT', '1433'),
         'ATOMIC_REQUESTS': True,
         'OPTIONS': {
-            'driver': 'ODBC Driver 18 for SQL Server',
+            'driver': os.getenv('MSSQL_DRIVER', 'ODBC Driver 17 for SQL Server'),
             'extra_params': 'TrustServerCertificate=yes',
         },
     }
@@ -144,3 +145,6 @@ MAILERS = {
     },
 }
 
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'account'
+LOGOUT_REDIRECT_URL = 'index'

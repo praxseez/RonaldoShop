@@ -1,0 +1,56 @@
+{% extends 'catalog/base.html' %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="/static/css/account.css">
+{% endblock %}
+
+{% block actives %}
+<nav class="header-nav">
+    <ul class="header-list">
+        <li><a class="non-active" href="{% url 'index' %}">Главная</a></li>
+        <li><a class="non-active" href="{% url 'catalog' %}">Каталог</a></li>
+        <li><a class="non-active" href="{% url 'orders' %}">Заказы</a></li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block content %}
+<main class="account-page">
+    <div class="container">
+        <h1 class="account-greeting">Вход</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="auth-error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <label for="{{ form.username.id_for_label }}">Логин</label>
+                {{ form.username }}
+                {% if form.username.errors %}<span class="form-error">{{ form.username.errors.0 }}</span>{% endif %}
+            </div>
+
+            <div class="form-row">
+                <label for="{{ form.password.id_for_label }}">Пароль</label>
+                {{ form.password }}
+                {% if form.password.errors %}<span class="form-error">{{ form.password.errors.0 }}</span>{% endif %}
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="form-error">{{ form.non_field_errors.0 }}</div>
+            {% endif %}
+
+            <button type="submit" class="auth-submit">Войти</button>
+        </form>
+
+        <p class="auth-switch">
+            Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a>
+        </p>
+    </div>
+</main>
+{% endblock %}

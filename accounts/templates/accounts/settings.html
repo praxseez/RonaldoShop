@@ -1,0 +1,110 @@
+{% extends 'catalog/base.html' %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="/static/css/account.css">
+{% endblock %}
+
+{% block actives %}
+<nav class="header-nav">
+    <ul class="header-list">
+        <li><a class="non-active" href="{% url 'index' %}">Главная</a></li>
+        <li><a class="non-active" href="{% url 'catalog' %}">Каталог</a></li>
+        <li><a class="non-active" href="{% url 'orders' %}">Заказы</a></li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block content %}
+<main class="account-page">
+    <div class="container">
+        <h1 class="account-greeting">Настройки профиля</h1>
+
+        <div class="account-layout">
+            <aside class="account-sidebar">
+                <nav class="account-menu">
+                    <a href="{% url 'account' %}" class="account-menu-link">Аккаунт</a>
+                    <a href="{% url 'settings' %}" class="account-menu-link active">Настройки</a>
+                    <a href="{% url 'logout' %}" class="account-menu-link">Выйти</a>
+                </nav>
+            </aside>
+
+            <section class="account-card settings-card">
+                <form method="post" enctype="multipart/form-data" class="settings-form">
+                    {% csrf_token %}
+
+                    <div class="settings-grid">
+                        <!-- Левая колонка: поля -->
+                        <div class="settings-fields">
+                            <div class="form-row">
+                                <label for="{{ form.first_name.id_for_label }}">Имя</label>
+                                {{ form.first_name }}
+                                {% if form.first_name.errors %}<span class="form-error">{{ form.first_name.errors.0 }}</span>{% endif %}
+                            </div>
+
+                            <div class="form-row">
+                                <label for="{{ form.email.id_for_label }}">Email</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}<span class="form-error">{{ form.email.errors.0 }}</span>{% endif %}
+                            </div>
+
+                            <div class="form-row">
+                                <label for="{{ form.phone.id_for_label }}">Телефон</label>
+                                {{ form.phone }}
+                                {% if form.phone.errors %}<span class="form-error">{{ form.phone.errors.0 }}</span>{% endif %}
+                            </div>
+
+                            <div class="form-row">
+                                <label for="{{ form.address.id_for_label }}">Адрес доставки</label>
+                                {{ form.address }}
+                                {% if form.address.errors %}<span class="form-error">{{ form.address.errors.0 }}</span>{% endif %}
+                            </div>
+
+                            <button type="submit" class="settings-submit">Сохранить</button>
+                        </div>
+
+                        <!-- Правая колонка: аватар на всю правую часть -->
+                        <div class="settings-avatar">
+                            <label class="avatar-label" for="avatar-file-input">Аватар</label>
+
+                            <div class="avatar-preview-wrap">
+                                {% if profile.avatar %}
+                                    <img src="{{ profile.avatar.url }}" alt="Текущий аватар" class="avatar-preview-large" id="avatar-preview-img">
+                                {% else %}
+                                    <img src="/static/images/cr7.jpg" alt="Аватар по умолчанию" class="avatar-preview-large" id="avatar-preview-img">
+                                {% endif %}
+                            </div>
+
+                            <label for="avatar-file-input" class="avatar-upload-btn">Выбрать фото</label>
+
+                            <div class="avatar-file-hidden">
+                                {{ form.avatar }}
+                            </div>
+
+                            {% if form.avatar.errors %}<span class="form-error">{{ form.avatar.errors.0 }}</span>{% endif %}
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var input = document.getElementById('avatar-file-input');
+        var preview = document.getElementById('avatar-preview-img');
+        if (input && preview) {
+            input.addEventListener('change', function () {
+                var file = input.files && input.files[0];
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+    });
+</script>
+{% endblock %}

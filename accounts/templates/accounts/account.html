@@ -1,0 +1,50 @@
+{% extends 'catalog/base.html' %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="/static/css/account.css">
+{% endblock %}
+
+{% block actives %}
+<nav class="header-nav">
+    <ul class="header-list">
+        <li><a class="non-active" href="{% url 'index' %}">Главная</a></li>
+        <li><a class="non-active" href="{% url 'catalog' %}">Каталог</a></li>
+        <li><a class="non-active" href="{% url 'orders' %}">Заказы</a></li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block content %}
+<main class="account-page">
+    <div class="container">
+        <h1 class="account-greeting">Привет, {{ request.user.first_name|default:request.user.username }}!</h1>
+
+        <div class="account-layout">
+            <aside class="account-sidebar">
+                <nav class="account-menu">
+                    <a href="{% url 'account' %}" class="account-menu-link active">Аккаунт</a>
+                    <a href="{% url 'settings' %}" class="account-menu-link">Настройки</a>
+                    <a href="{% url 'logout' %}" class="account-menu-link">Выйти</a>
+                </nav>
+            </aside>
+
+            <section class="account-card">
+                <div class="account-avatar">
+                    {% if profile.avatar %}
+                        <img src="{{ profile.avatar.url }}" alt="Аватар">
+                    {% else %}
+                        <img src="/static/images/cr7.jpg" alt="Аватар">
+                    {% endif %}
+                </div>
+
+                <div class="account-info">
+                    <div class="account-info-row">Имя: {{ request.user.first_name|default:request.user.username }}</div>
+                    <div class="account-info-row">Номер: {{ profile.phone|default:"Не указан" }}</div>
+                    <div class="account-info-row">Адрес доставки: {{ profile.address|default:"Не указан" }}</div>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+{% endblock %}
