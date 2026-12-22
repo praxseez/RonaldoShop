@@ -20,18 +20,16 @@
     sizeButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
             if (btn.disabled) return;
-            sizeButtons.forEach(function (b) {
-                b.classList.remove('active');
-            });
+            sizeButtons.forEach(function (b) { b.classList.remove('active'); });
             btn.classList.add('active');
             if (sizeInput) sizeInput.value = btn.dataset.size || '';
         });
     });
 
-    var activeSize = document.querySelector('.size-option.active');
-    if (activeSize && sizeInput) {
-        sizeInput.value = activeSize.dataset.size || '';
-    }
+var activeSize = document.querySelector('.size-option.active');
+if (activeSize && sizeInput) {
+    sizeInput.value = activeSize.dataset.size || '';
+}
 
     var quantityValue = document.getElementById('quantity-value');
     var quantityInput = document.getElementById('selected-quantity-input');

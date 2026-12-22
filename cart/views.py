@@ -1,8 +1,8 @@
 from decimal import Decimal
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import JsonResponse
-from catalog.models import Product
 from django.contrib import messages
+from catalog.models import Product
 from .models import Order, OrderItem
 
 
@@ -12,10 +12,11 @@ def cart(request):
     total = Decimal('0')
 
     for key, qty in cart_data.items():
-        if '_' in str(key):
-            product_id, size = str(key).split('_', 1)
+        key_str = str(key)
+        if '_' in key_str:
+            product_id, size = key_str.split('_', 1)
         else:
-            product_id, size = str(key), ''
+            product_id, size = key_str, ''
 
         try:
             product = Product.objects.select_related('category').get(pk=int(product_id))
@@ -42,7 +43,7 @@ def add_to_cart(request, product_id):
     product = get_object_or_404(Product, pk=product_id)
     cart_data = request.session.get('cart', {})
 
-    size = request.POST.get('size') or request.GET.get('size', '')
+    size = (request.POST.get('size') or request.GET.get('size') or '').strip()
     try:
         quantity = int(request.POST.get('quantity') or request.GET.get('quantity', 1))
     except (ValueError, TypeError):
@@ -50,9 +51,11 @@ def add_to_cart(request, product_id):
     if quantity < 1:
         quantity = 1
 
+    # Ключ: id товара + размер, чтобы разные размеры были отдельными карточками
     key = f"{product_id}_{size}" if size else str(product_id)
     cart_data[key] = cart_data.get(key, 0) + quantity
     request.session['cart'] = cart_data
+    request.session.modified = True
 
     if request.headers.get('x-requested-with') == 'XMLHttpRequest':
         return JsonResponse({
@@ -75,6 +78,7 @@ def cart_update(request, key):
             if cart_data[key] <= 0:
                 del cart_data[key]
     request.session['cart'] = cart_data
+    request.session.modified = True
     return redirect('cart')
 
 
@@ -83,7 +87,9 @@ def cart_remove(request, key):
     if key in cart_data:
         del cart_data[key]
     request.session['cart'] = cart_data
+    request.session.modified = True
     return redirect('cart')
+
 
 def checkout(request):
     cart_data = request.session.get('cart', {})

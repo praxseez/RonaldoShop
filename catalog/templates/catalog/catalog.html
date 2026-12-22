@@ -31,6 +31,37 @@
                     <input type="hidden" name="q" value="{{ query }}">
                 {% endif %}
 
+                <!-- Категория: строка выбора -->
+                <div class="filter-block">
+                    <button class="filter-head" type="button" data-toggle="category">
+                        <span>Категория</span>
+                        <img src="/static/images/image 6.png" alt="" class="filter-arrow">
+                    </button>
+                    <div class="filter-body" data-body="category">
+                        <div class="category-select-wrap" id="category-select-wrap">
+                            <input type="text"
+                                   id="category-input-display"
+                                   class="category-input"
+                                   placeholder="Выберите категорию"
+                                   autocomplete="off"
+                                   readonly
+                                   value="{% for cat in categories %}{% if cat.slug == selected_category %}{{ cat.name }}{% endif %}{% endfor %}">
+                            <span class="category-select-arrow">▾</span>
+
+                            <ul class="category-options" id="category-options">
+                                <li class="category-option{% if not selected_category %} is-selected{% endif %}" data-slug="">Все категории</li>
+                                {% for cat in categories %}
+                                    <li class="category-option{% if selected_category == cat.slug %} is-selected{% endif %}"
+                                        data-slug="{{ cat.slug }}">{{ cat.name }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        <input type="hidden" name="category" id="category-input" value="{{ selected_category }}">
+                    </div>
+                </div>
+
+                <!-- Цена -->
                 <div class="filter-block">
                     <button class="filter-head" type="button" data-toggle="price">
                         <span>Цена</span>
@@ -55,6 +86,7 @@
                     </div>
                 </div>
 
+                <!-- Размер -->
                 <div class="filter-block">
                     <button class="filter-head" type="button" data-toggle="size">
                         <span>Размер</span>
@@ -76,6 +108,7 @@
                     </div>
                 </div>
 
+                <!-- Цвета -->
                 <div class="filter-block">
                     <button class="filter-head" type="button" data-toggle="color">
                         <span>Цвета</span>
@@ -102,6 +135,7 @@
 
         <section class="catalog-content">
             <form method="get" id="search-form" class="catalog-search">
+                {% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}
                 {% if selected_size %}<input type="hidden" name="size" value="{{ selected_size }}">{% endif %}
                 {% if selected_color %}<input type="hidden" name="color" value="{{ selected_color }}">{% endif %}
                 {% if price_min %}<input type="hidden" name="price_min" value="{{ price_min }}">{% endif %}
@@ -126,9 +160,25 @@
                         </div>
                         <h3 class="product-title">{{ product.name }}</h3>
                     </a>
+
                     <div class="product-bottom">
                         <span class="product-price">${{ product.price }}</span>
-                        <a href="{% url 'add_to_cart' product.id %}" class="product-order add-to-cart-btn" data-product-id="{{ product.id }}">Заказать</a>
+
+                        <div class="product-card-actions">
+                            <select class="product-size-select" data-product-id="{{ product.id }}" aria-label="Размер">
+                                {% for ps in product.product_sizes.all %}
+                                    {% if ps.stock > 0 %}
+                                        <option value="{{ ps.size.name }}">{{ ps.size.name }}</option>
+                                    {% endif %}
+                                {% empty %}
+                                    <option value="">Нет размера</option>
+                                {% endfor %}
+                            </select>
+
+                            <a href="{% url 'add_to_cart' product.id %}"
+                               class="product-order add-to-cart-btn"
+                               data-product-id="{{ product.id }}">Заказать</a>
+                        </div>
                     </div>
                 </article>
                 {% empty %}

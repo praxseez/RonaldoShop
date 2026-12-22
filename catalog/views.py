@@ -5,7 +5,6 @@ from .models import Product, Category, Size
 from cart.models import Order
 
 
-
 def index(request):
     return render(request, 'catalog/index.html', {'title': 'Главная'})
 
@@ -21,6 +20,7 @@ def catalog(request):
     price_max = request.GET.get('price_max', max_price)
     size = request.GET.get('size', '')
     color = request.GET.get('color', '')
+    category_slug = request.GET.get('category', '')
     query = request.GET.get('q', '').strip()
 
     try:
@@ -50,6 +50,9 @@ def catalog(request):
     if color:
         products = products.filter(color__iexact=color)
 
+    if category_slug:
+        products = products.filter(category__slug=category_slug)
+
     if query:
         products = products.filter(
             Q(name__icontains=query)
@@ -66,7 +69,7 @@ def catalog(request):
         'products': products,
         'categories': categories,
         'sizes': sizes,
-        'selected_category': request.GET.get('category', ''),
+        'selected_category': category_slug,
         'selected_size': size,
         'selected_color': color,
         'price_min': price_min,
@@ -83,10 +86,6 @@ def orders(request):
     else:
         user_orders = Order.objects.none()
     return render(request, 'catalog/orders.html', {'orders': user_orders})
-
-
-def account(request):
-    return render(request, 'catalog/account.html')
 
 
 def product_detail(request, slug):

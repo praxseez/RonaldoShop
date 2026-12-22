@@ -7,6 +7,7 @@
         });
     });
 
+    // Ползунок цены
     var minInput = document.getElementById('price-min');
     var maxInput = document.getElementById('price-max');
     var minValue = document.getElementById('price-min-value');
@@ -48,6 +49,47 @@
         updatePrice();
     }
 
+    // Категория: выпадающий список в поле
+    (function initCategoryDropdown() {
+        var wrap = document.getElementById('category-select-wrap');
+        var display = document.getElementById('category-input-display');
+        var hidden = document.getElementById('category-input');
+        var options = document.getElementById('category-options');
+        if (!wrap || !display || !hidden || !options) return;
+
+        function close() {
+            wrap.classList.remove('is-open');
+        }
+
+        display.addEventListener('click', function (e) {
+            e.stopPropagation();
+            wrap.classList.toggle('is-open');
+        });
+
+        options.querySelectorAll('.category-option').forEach(function (opt) {
+            opt.addEventListener('click', function () {
+                var slug = opt.dataset.slug || '';
+                var text = opt.textContent.trim();
+
+                hidden.value = slug;
+                display.value = slug ? text : '';
+
+                options.querySelectorAll('.category-option').forEach(function (o) {
+                    o.classList.remove('is-selected');
+                });
+                opt.classList.add('is-selected');
+                close();
+            });
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('#category-select-wrap')) {
+                close();
+            }
+        });
+    })();
+
+    // Размеры
     var sizeInput = document.getElementById('size-input');
     document.querySelectorAll('.size-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -66,6 +108,7 @@
         });
     });
 
+    // Цвета
     var colorInput = document.getElementById('color-input');
     document.querySelectorAll('.color-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -84,10 +127,19 @@
         });
     });
 
+    // Добавление в корзину с размером
     document.querySelectorAll('.add-to-cart-btn').forEach(function (btn) {
         btn.addEventListener('click', function (e) {
             e.preventDefault();
+
+            var card = btn.closest('.product-card');
+            var select = card ? card.querySelector('.product-size-select') : null;
+            var size = select ? select.value : '';
+
             var url = btn.getAttribute('href');
+            if (size) {
+                url += (url.indexOf('?') === -1 ? '?' : '&') + 'size=' + encodeURIComponent(size);
+            }
 
             fetch(url, {
                 headers: { 'X-Requested-With': 'XMLHttpRequest' }
@@ -109,6 +161,7 @@
         });
     });
 
+    // Поиск по Enter
     var searchForm = document.getElementById('search-form');
     if (searchForm) {
         var searchInput = searchForm.querySelector('.search-input');
