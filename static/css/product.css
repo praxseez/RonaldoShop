@@ -62,7 +62,15 @@
 
 /* информация */
 .product-info {
-    padding-top: 10px;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-size,
+.product-purchase {
+    width: 100%;
 }
 
 .product-name {
@@ -85,40 +93,84 @@
     margin-bottom: 45px;
 }
 
+/* ---------- Размеры на странице товара ---------- */
+.product-size {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
 .product-size-label {
-    font-size: 17px;
-    margin-bottom: 22px;
+    font-size: 15px;
+    color: #000;
+    margin-bottom: 12px;
 }
 
 .product-size-list {
-    display: flex;
-    gap: 36px;
-    align-items: center;
-    margin-bottom: 45px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
 }
 
 .size-option {
-    min-width: 40px;
-    height: 36px;
-    padding: 0 12px;
-    display: inline-flex;
+    width: 100%;
+    min-width: 0;
+    height: 52px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: #f2f2f2;
+    color: #000;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
-    font-weight: 500;
-    color: rgba(0, 0, 0, 0.5);
-    background: transparent;
-    border-radius: 50px;
-    transition: all 200ms;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background 200ms, color 200ms, border-color 200ms, transform 150ms;
 }
 
-.size-option:hover {
+/* Наведение только для неактивных и доступных */
+.size-option:not(.active):not(:disabled):hover {
+    background: #e5e5e5;
     color: #000;
 }
 
+/* Активный размер всегда чёрный с белым текстом */
 .size-option.active {
-    color: #fff;
     background: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+.size-option.active:hover,
+.size-option.active:focus {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+/* Фокус у неактивной — тонкая рамка, без смены фона */
+.size-option:not(.active):focus {
+    outline: none;
+    border-color: #000;
+}
+
+/* Недоступный размер */
+.size-option:disabled {
+    opacity: 0.35;
+    background: #f2f2f2;
+    color: #999;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.size-option:disabled.active {
+    background: #f2f2f2;
+    color: #999;
+    border-color: transparent;
+    opacity: 0.35;
 }
 
 /* покупка */
@@ -184,7 +236,6 @@
     margin-bottom: 55px;
 }
 
-/* сетка: карточки увеличены на ~30% */
 .products {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 245px));
@@ -327,8 +378,14 @@
     }
 
     .product-size-list {
-        gap: 22px;
-        margin-bottom: 30px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 0;
+    }
+
+    .size-option {
+        height: 46px;
+        font-size: 15px;
     }
 
     .products {
@@ -363,6 +420,16 @@
 
     .product-main-image {
         min-height: 260px;
+    }
+
+    .product-size-list {
+        gap: 8px;
+    }
+
+    .size-option {
+        height: 44px;
+        font-size: 14px;
+        border-radius: 8px;
     }
 
     .product-purchase {
