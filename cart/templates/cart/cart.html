@@ -1,0 +1,81 @@
+{% extends 'catalog/base.html' %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="/static/css/cart.css">
+{% endblock %}
+
+{% block actives %}
+<nav class="header-nav">
+    <ul class="header-list">
+        <li><a class="non-active" href="{% url 'index' %}">Главная</a></li>
+        <li><a class="non-active" href="{% url 'catalog' %}">Каталог</a></li>
+        <li><a class="non-active" href="{% url 'orders' %}">Заказы</a></li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block content %}
+<main class="cart-page">
+    <div class="container">
+        <h1 class="cart-title">Корзина</h1>
+
+        {% if items %}
+            <div class="cart-list">
+                {% for item in items %}
+                <div class="cart-item">
+                    <div class="cart-item-image">
+                        {% if item.product.main_image %}
+                            <img src="{{ item.product.main_image.url }}" alt="{{ item.product.name }}">
+                        {% endif %}
+                    </div>
+
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">{{ item.product.name }}</div>
+                        {% if item.size %}
+                            <div class="cart-item-size">Размер: {{ item.size }}</div>
+                        {% endif %}
+                        <div class="cart-item-price">${{ item.subtotal }}</div>
+                    </div>
+
+                    <a href="{% url 'cart_remove' item.key %}" class="cart-item-remove" aria-label="Удалить">
+                        <img src="/static/images/image 23.png" alt="Удалить">
+                    </a>
+
+                    <div class="cart-item-quantity">
+                        <form method="post" action="{% url 'cart_update' item.key %}" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="minus">
+                            <button type="submit" class="quantity-btn">−</button>
+                        </form>
+
+                        <span class="quantity-value">{{ item.quantity }}</span>
+
+                        <form method="post" action="{% url 'cart_update' item.key %}" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="plus">
+                            <button type="submit" class="quantity-btn">+</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="cart-summary">
+                <h2 class="summary-title">Итого</h2>
+                <div class="summary-row">
+                    <span>Товары ({{ cart_count }})</span>
+                    <span>${{ total }}</span>
+                </div>
+                <div class="summary-row summary-row-total">
+                    <span>Итого к оплате</span>
+                    <span>${{ total }}</span>
+                </div>
+                <a href="{% url 'checkout' %}" class="checkout-btn">Оформить заказ</a>
+            </div>
+        {% else %}
+            <p class="cart-empty">Корзина пуста.</p>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

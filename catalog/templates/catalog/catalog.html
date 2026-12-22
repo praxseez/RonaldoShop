@@ -1,36 +1,35 @@
 {% extends 'catalog/base.html' %}
 {% load static %}
 
-{% block styles %} <link rel="stylesheet" href="/static/css/catalog.css"> {% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="/static/css/catalog.css">
+{% endblock %}
 
-{% block actives%}
+{% block actives %}
 <nav class="header-nav">
-                <ul class="header-list">
-                    <li><a class="non-active" href="{% url 'index' %}">Главная</a></li>
-                    <li><a class="active" href="{% url 'catalog' %}">Каталог</a></li>
-                    <li><a class="non-active" href="{% url 'orders' %}">Заказы</a></li>
-                </ul>
-            </nav>
-            <div class="header-actions">
-                <a href="{% url 'cart' %}" class="header-icon">
-                    <img src="/static/images/cart.png" alt="Корзина" class="cart">
-                </a>
-                <a href="{% url 'account' %}" class="header-icon">
-                    <img src="/static/images/png-clipart-computer-icons-user-personal-details-logo-desktop-wallpaper.png" alt="Личный кабинет" class="cabinet">
-                </a>
-            </div>
+    <ul class="header-list">
+        <li><a class="non-active" href="{% url 'index' %}">Главная</a></li>
+        <li><a class="active" href="{% url 'catalog' %}">Каталог</a></li>
+        <li><a class="non-active" href="{% url 'orders' %}">Заказы</a></li>
+    </ul>
+</nav>
 {% endblock %}
 
 {% block content %}
-    <main class="catalog">
-        <div class="container catalog-container">
-            <aside class="filters">
-                <div class="filters-head">
-                    <h2 class="filters-title">Filters</h2>
-                    <span class="filters-toggle" type="" aria-label="Настройки фильтров">
-                        <img src="/static/images/image 7.png" alt="">
-                    </span>
-                </div>
+<main class="catalog">
+    <div class="container catalog-container">
+        <aside class="filters">
+            <div class="filters-head">
+                <h2 class="filters-title">Filters</h2>
+                <span class="filters-toggle" aria-label="Настройки фильтров">
+                    <img src="/static/images/image 7.png" alt="">
+                </span>
+            </div>
+
+            <form method="get" id="filters-form">
+                {% if query %}
+                    <input type="hidden" name="q" value="{{ query }}">
+                {% endif %}
 
                 <div class="filter-block">
                     <button class="filter-head" type="button" data-toggle="price">
@@ -39,15 +38,19 @@
                     </button>
                     <div class="filter-body" data-body="price">
                         <div class="price-slider">
-                            <input type="range" id="price-min" min="50" max="150" value="50" step="1">
-                            <input type="range" id="price-max" min="50" max="150" value="150" step="1">
+                            <input type="range" id="price-min" name="price_min"
+                                   min="{{ min_price|default:0 }}" max="{{ max_price|default:0 }}"
+                                   value="{{ price_min|default:min_price|default:0 }}" step="1">
+                            <input type="range" id="price-max" name="price_max"
+                                   min="{{ min_price|default:0 }}" max="{{ max_price|default:0 }}"
+                                   value="{{ price_max|default:max_price|default:0 }}" step="1">
                             <div class="price-track">
                                 <div class="price-track-fill" id="price-track-fill"></div>
                             </div>
                         </div>
                         <div class="price-values">
-                            <span id="price-min-value">$50</span>
-                            <span id="price-max-value">$150</span>
+                            <span id="price-min-value">${{ price_min|default:min_price|default:0 }}</span>
+                            <span id="price-max-value">${{ price_max|default:max_price|default:0 }}</span>
                         </div>
                     </div>
                 </div>
@@ -59,11 +62,17 @@
                     </button>
                     <div class="filter-body" data-body="size">
                         <div class="size-list">
-                            <button class="size-btn" type="button" data-size="S">S</button>
-                            <button class="size-btn" type="button" data-size="M">M</button>
-                            <button class="size-btn" type="button" data-size="L">L</button>
-                            <button class="size-btn" type="button" data-size="XL">XL</button>
+                            {% for s in sizes %}
+                                <button class="size-btn{% if selected_size == s.name %} active{% endif %}"
+                                        type="button" data-size="{{ s.name }}">{{ s.name }}</button>
+                            {% empty %}
+                                <button class="size-btn" type="button" data-size="S">S</button>
+                                <button class="size-btn" type="button" data-size="M">M</button>
+                                <button class="size-btn" type="button" data-size="L">L</button>
+                                <button class="size-btn" type="button" data-size="XL">XL</button>
+                            {% endfor %}
                         </div>
+                        <input type="hidden" name="size" id="size-input" value="{{ selected_size }}">
                     </div>
                 </div>
 
@@ -74,38 +83,63 @@
                     </button>
                     <div class="filter-body" data-body="color">
                         <div class="color-list">
-                            <button class="color-btn color-red" type="button" data-color="red" aria-label="Красный"></button>
-                            <button class="color-btn color-white" type="button" data-color="white" aria-label="Белый"></button>
-                            <button class="color-btn color-black" type="button" data-color="black" aria-label="Чёрный"></button>
-                            <button class="color-btn color-blue" type="button" data-color="blue" aria-label="Синий"></button>
+                            <button class="color-btn color-red{% if selected_color == 'red' %} active{% endif %}"
+                                    type="button" data-color="red" aria-label="Красный"></button>
+                            <button class="color-btn color-white{% if selected_color == 'white' %} active{% endif %}"
+                                    type="button" data-color="white" aria-label="Белый"></button>
+                            <button class="color-btn color-black{% if selected_color == 'black' %} active{% endif %}"
+                                    type="button" data-color="black" aria-label="Чёрный"></button>
+                            <button class="color-btn color-blue{% if selected_color == 'blue' %} active{% endif %}"
+                                    type="button" data-color="blue" aria-label="Синий"></button>
                         </div>
+                        <input type="hidden" name="color" id="color-input" value="{{ selected_color }}">
                     </div>
                 </div>
-            </aside>
 
+                <button type="submit" class="filters-apply">Применить</button>
+            </form>
+        </aside>
 
-            <section class="catalog-content">
-                <div class="catalog-search">
-                    <img src="/static/images/poisk.png" alt="" class="search-icon">
-                    <input type="search" class="search-input" placeholder="Искать товар в каталоге">
-                </div>
+        <section class="catalog-content">
+            <form method="get" id="search-form" class="catalog-search">
+                {% if selected_size %}<input type="hidden" name="size" value="{{ selected_size }}">{% endif %}
+                {% if selected_color %}<input type="hidden" name="color" value="{{ selected_color }}">{% endif %}
+                {% if price_min %}<input type="hidden" name="price_min" value="{{ price_min }}">{% endif %}
+                {% if price_max %}<input type="hidden" name="price_max" value="{{ price_max }}">{% endif %}
 
-                <div class="products">
-                    <article class="product-card">
-                        <a href="/product.html" class="product-card-link">
-                            <div class="product-image-link">
-                                <img src="/static/images/cr7.jpg" alt="Футболка с портретом Криштиану Роналду 2008" class="product-image">
-                            </div>
-                            <h3 class="product-title">Футболка с портретом Криштиану Роналду 2008</h3>
-                            <div class="product-bottom">
-                                <span class="product-price">$170</span>
-                                <span class="product-order">Заказать</span>
-                            </div>
-                        </a>
-                    </article>
-                </div>
-            </section>
-        </div>
-    </main>
+                <img src="/static/images/poisk.png" alt="" class="search-icon">
+                <input type="search" class="search-input" name="q"
+                       value="{{ query|default:'' }}"
+                       placeholder="Искать товар в каталоге">
+            </form>
+
+            <div class="products">
+                {% for product in products %}
+                <article class="product-card">
+                    <a href="{% url 'product_detail' product.slug %}" class="product-card-link">
+                        <div class="product-image-link">
+                            {% if product.main_image %}
+                                <img src="{{ product.main_image.url }}" alt="{{ product.name }}" class="product-image">
+                            {% else %}
+                                <img src="/static/images/placeholder.png" alt="{{ product.name }}" class="product-image">
+                            {% endif %}
+                        </div>
+                        <h3 class="product-title">{{ product.name }}</h3>
+                    </a>
+                    <div class="product-bottom">
+                        <span class="product-price">${{ product.price }}</span>
+                        <a href="{% url 'add_to_cart' product.id %}" class="product-order add-to-cart-btn" data-product-id="{{ product.id }}">Заказать</a>
+                    </div>
+                </article>
+                {% empty %}
+                <p class="no-products">Товаров не найдено.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</main>
 {% endblock %}
-{% block js %} <script src="/static/js/catalog.js"></script> {% endblock %}
+
+{% block js %}
+<script src="/static/js/catalog.js"></script>
+{% endblock %}

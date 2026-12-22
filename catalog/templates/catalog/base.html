@@ -1,24 +1,39 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Главная — Ronalda Shop</title>
+    <title>{% block title %}Ronalda Shop{% endblock %}</title>
     <link rel="shortcut icon" href="/static/images/circle-number-7-svgrepo-com (1).svg" type="image/x-icon">
     <link rel="stylesheet" href="/static/css/common.css">
-    {% block styles %} {% endblock %}
+    {% block styles %}{% endblock %}
 </head>
 <body>
     <header class="header">
         <div class="container header-container">
             <a href="{% url 'index' %}" class="logo">ronalda shop</a>
-            {% block actives %} {% endblock %}
+
+            {% block actives %}{% endblock %}
+
+            <div class="header-actions">
+                <a href="{% url 'cart' %}"
+                   class="header-icon{% if request.resolver_match.url_name == 'cart' or request.resolver_match.url_name == 'checkout' or request.resolver_match.url_name == 'order_success' or request.resolver_match.url_name == 'cart_update' or request.resolver_match.url_name == 'cart_remove' %} is-active{% endif %}">
+                    <img src="/static/images/cart.png" alt="Корзина" class="cart">
+                    {% if cart_count %}
+                        <span class="cart-badge">{{ cart_count }}</span>
+                    {% endif %}
+                </a>
+                <a href="{% url 'account' %}"
+                   class="header-icon{% if request.resolver_match.url_name == 'account' %} is-active{% endif %}">
+                    <img src="/static/images/png-clipart-computer-icons-user-personal-details-logo-desktop-wallpaper.png" alt="Личный кабинет" class="cabinet">
+                </a>
+            </div>
         </div>
     </header>
-   {% block content %} {% endblock %}
-    <!--подвал-->
+
+    {% block content %}{% endblock %}
+
     <footer class="footer">
         <div class="container">
             <div class="footer-contacts">
@@ -65,6 +80,6 @@
             </div>
         </div>
     </footer>
-    {% block js %} {% endblock %}
+    {% block js %}{% endblock %}
 </body>
 </html>

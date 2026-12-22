@@ -1,0 +1,31 @@
+{% extends 'catalog/base.html' %}
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" href="/static/css/cart.css">
+{% endblock %}
+
+{% block actives %}
+<nav class="header-nav">
+    <ul class="header-list">
+        <li><a class="non-active" href="{% url 'index' %}">Главная</a></li>
+        <li><a class="non-active" href="{% url 'catalog' %}">Каталог</a></li>
+        <li><a class="non-active" href="{% url 'orders' %}">Заказы</a></li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block content %}
+<main class="cart-page">
+    <div class="container">
+        <h1 class="cart-title">Заказ оформлен</h1>
+        <p style="font-size:18px;">Спасибо! Ваш заказ <strong>#{{ order.id }}</strong> успешно оформлен.</p>
+        <p style="margin-top:10px;">Сумма заказа: <strong>${{ order.total }}</strong></p>
+        <p style="margin-top:10px;">Мы свяжемся с вами по телефону {{ order.phone }}.</p>
+
+        <div style="margin-top:30px;">
+            <a href="{% url 'catalog' %}" class="checkout-btn" style="display:inline-flex;">Вернуться в каталог</a>
+        </div>
+    </div>
+</main>
+{% endblock %}
