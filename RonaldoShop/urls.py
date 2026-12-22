@@ -17,6 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from catalog.views import index, product, catalog, cart, account, orders
+from django.conf import settings
+from django.conf.urls.static import static
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', index, name='index'),
@@ -25,4 +28,4 @@ urlpatterns = [
     path('account/', account, name='account'),
     path('orders/', orders, name='orders'),
     path('product/', product, name='products'),
-]
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
