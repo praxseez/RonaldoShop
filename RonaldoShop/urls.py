@@ -16,9 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from catalog.views import index
-
+from catalog.views import index, product, catalog, cart, account, orders
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', index, name='index'),
+    path('catalog/', catalog, name='catalog'),
+    path('cart/', cart, name='cart'),
+    path('account/', account, name='account'),
+    path('orders/', orders, name='orders'),
+    path('product/', product, name='products'),
 ]

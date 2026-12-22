@@ -1,0 +1,73 @@
+{% extends 'catalog/base.html' %}
+{% load static %}
+
+{% block styles %} <link rel="stylesheet" href="/static/css/cart.css"> {% endblock %}
+
+{% block actives%}
+<nav class="header-nav">
+                <ul class="header-list">
+                    <li><a class="non-active" href="{% url 'index' %}">Главная</a></li>
+                    <li><a class="non-active" href="{% url 'catalog' %}">Каталог</a></li>
+                    <li><a class="non-active" href="{% url 'orders' %}">Заказы</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="{% url 'cart' %}" class="header-icon is-active">
+                    <img src="/static/images/cart.png" alt="Корзина" class="cart">
+                </a>
+                <a href="{% url 'account' %}" class="header-icon">
+                    <img src="/static/images/png-clipart-computer-icons-user-personal-details-logo-desktop-wallpaper.png" alt="Личный кабинет" class="cabinet">
+                </a>
+            </div>
+{% endblock %}
+
+{% block content %}
+    <main class="cart-page">
+        <div class="container">
+            <h1 class="cart-title">Ваша корзина</h1>
+
+            <ul class="cart-list" id="cart-list">
+                <li class="cart-item" data-price="115">
+                    <div class="cart-item-image">
+                        <img src="/static/images/cr7.jpg" alt="Футболка сборной Португалии Криштиану Роналду">
+                    </div>
+                    <div class="cart-item-info">
+                        <h2 class="cart-item-name">Футболка сборной Португалии Криштиану Роналду</h2>
+                        <p class="cart-item-size">Размер: XL</p>
+                        <p class="cart-item-price">$115</p>
+                    </div>
+                    <button class="cart-item-remove" type="button" aria-label="Удалить товар">
+                        <img src="/static/images/image 23.png" alt="">
+                    </button>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn" type="button" data-action="minus" aria-label="Уменьшить">−</button>
+                        <span class="quantity-value">1</span>
+                        <button class="quantity-btn" type="button" data-action="plus" aria-label="Увеличить">+</button>
+                    </div>
+                </li>
+            </ul>
+
+            <section class="cart-summary">
+                <h2 class="summary-title">Сводка по заказу</h2>
+
+                <div class="summary-row">
+                    <span>Общая сумма</span>
+                    <span id="summary-subtotal">$295</span>
+                </div>
+                <div class="summary-row">
+                    <span>Скидка(-0%)</span>
+                    <span id="summary-discount">$0</span>
+                </div>
+                <div class="summary-row summary-row-total">
+                    <span>Вся сумма</span>
+                    <span id="summary-total">$295</span>
+                </div>
+
+                <a href="#!" class="checkout-btn">к оплате</a>
+            </section>
+        </div>
+    </main>
+{% endblock %}
+{% block js %} <script src="/js/cart.js"></script> {% endblock %}
+
+

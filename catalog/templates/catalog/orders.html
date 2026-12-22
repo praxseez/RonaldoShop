@@ -1,0 +1,52 @@
+{% extends 'catalog/base.html' %}
+{% load static %}
+
+{% block styles %} <link rel="stylesheet" href="/static/css/orders.css"> {% endblock %}
+
+{% block actives%}
+<nav class="header-nav">
+                <ul class="header-list">
+                    <li><a class="non-active" href="{% url 'index' %}">Главная</a></li>
+                    <li><a class="non-active" href="{% url 'catalog' %}">Каталог</a></li>
+                    <li><a class="active" href="{% url 'orders' %}">Заказы</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="{% url 'cart' %}" class="header-icon">
+                    <img src="/static/images/cart.png" alt="Корзина" class="cart">
+                </a>
+                <a href="{% url 'account' %}" class="header-icon">
+                    <img src="/static/images/png-clipart-computer-icons-user-personal-details-logo-desktop-wallpaper.png" alt="Личный кабинет" class="cabinet">
+                </a>
+            </div>
+{% endblock %}
+
+{% block content %}
+    <main class="orders-page">
+        <div class="container">
+            <h1 class="orders-title">История заказов</h1>
+
+            <ul class="orders-list">
+                <li class="order-item">
+                    <div class="order-head">
+                        <div class="order-meta">
+                            <p class="order-number">Заказ №1</p>
+                            <p class="order-date">17.12.2026 21:21</p>
+                        </div>
+                        <p class="order-total">$115</p>
+                    </div>
+
+                    <div class="order-product">
+                        <div class="order-product-image">
+                            <img src="/static/images/cr7.jpg" alt="Футболка сборной Португалии Криштиану Роналду">
+                        </div>
+                        <div class="order-product-info">
+                            <h2 class="order-product-name">Футболка сборной Португалии Криштиану Роналду</h2>
+                            <p class="order-product-size">Размер: XL</p>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </main>
+{% endblock %}

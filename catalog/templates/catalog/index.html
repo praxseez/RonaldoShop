@@ -1,20 +1,36 @@
 {% extends 'catalog/base.html' %}
 {% load static %}
 
+{% block styles %} <link rel="stylesheet" href="/static/css/main.css"> {% endblock %}
+
+{% block actives%}
+<nav class="header-nav">
+                <ul class="header-list">
+                    <li><a class="active" href="{% url 'index' %}">Главная</a></li>
+                    <li><a class="non-active" href="{% url 'catalog' %}">Каталог</a></li>
+                    <li><a class="non-active" href="{% url 'orders' %}">Заказы</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="{% url 'cart' %}" class="header-icon">
+                    <img src="/static/images/cart.png" alt="Корзина" class="cart">
+                </a>
+                <a href="{% url 'account' %}" class="header-icon">
+                    <img src="/static/images/png-clipart-computer-icons-user-personal-details-logo-desktop-wallpaper.png" alt="Личный кабинет" class="cabinet">
+                </a>
+            </div>
+{% endblock %}
+
 {% block content %} 
-
-<main class="main">
-    <!--приветственная страница-->
-    <section class="welcome">
-        <div class="container">
-            <div class="welcome-wrapper">
-                <h1 class="welcome-title">Покажите свою любовь к Роналду</h1>
-                <p class="welcome-desk">Выразите свою любовь к легенде с помощью стильной и оригинальной одежды Роналду.
-                    Найдите идеальную вещь, чтобы показать свою поддержку футбольному кумиру.</p>
-                <a href="#" class="btn">Выбрать одежду</a>
+    <main class="main">
+        <section class="welcome">
+            <div class="container">
+                <div class="welcome-wrapper">
+                    <h1 class="welcome-title">Покажите свою любовь к Роналду</h1>
+                    <p class="welcome-desk">Выразите свою любовь к легенде с помощью стильной и оригинальной одежды Роналду. Найдите идеальную вещь, чтобы показать свою поддержку футбольному кумиру.</p>
+                    <a href="{% url 'catalog' %}" class="btn">Выбрать одежду</a>
                 </div>
-        </div>
-    </section>
-</main>
-
+            </div>
+        </section>
+    </main>
 {% endblock %}

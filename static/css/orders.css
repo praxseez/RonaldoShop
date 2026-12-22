@@ -1,0 +1,198 @@
+.orders-page {
+    padding: 50px 0 95px;
+}
+
+.orders-title {
+    font-size: 51px;
+    font-weight: 700;
+    margin-bottom: 68px;
+    padding-left: 70px;
+}
+
+/* список заказов */
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 85px;
+    padding-left: 70px;
+}
+
+.order-item {
+    max-width: 1060px;
+    padding-bottom: 38px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.order-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+}
+
+.order-number {
+    font-size: 25.5px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.order-date {
+    font-size: 18px;
+    color: rgba(0, 0, 0, 0.5);
+}
+
+/* цену не увеличиваем и не уменьшаем */
+.order-total {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.order-product {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.order-product-image {
+    width: 165px;
+    height: 165px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.order-product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.order-product-name {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.order-product-size {
+    font-size: 19px;
+    font-weight: 500;
+}
+
+/* ---------- адаптив ---------- */
+@media (max-width: 992px) {
+    .orders-title {
+        font-size: 39px;
+        padding-left: 0;
+        margin-bottom: 47px;
+    }
+
+    .orders-list {
+        padding-left: 0;
+    }
+
+    .order-item {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .orders-title {
+        font-size: 31px;
+        margin-bottom: 34px;
+    }
+
+    .orders-list {
+        gap: 51px;
+    }
+
+    .order-head {
+        margin-bottom: 24px;
+    }
+
+    .order-number {
+        font-size: 22px;
+    }
+
+    .order-date {
+        font-size: 15px;
+    }
+
+    .order-product {
+        gap: 25px;
+    }
+
+    .order-product-image {
+        width: 128px;
+        height: 128px;
+    }
+
+    .order-product-name {
+        font-size: 18px;
+    }
+
+    .order-product-size {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .orders-page {
+        padding: 30px 0 55px;
+    }
+
+    .orders-title {
+        font-size: 25px;
+        margin-bottom: 25px;
+    }
+
+    .orders-list {
+        gap: 38px;
+    }
+
+    .order-item {
+        padding-bottom: 24px;
+    }
+
+    .order-head {
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 19px;
+    }
+
+    .order-number {
+        font-size: 19px;
+    }
+
+    .order-date {
+        font-size: 13.5px;
+    }
+
+    .order-total {
+        font-size: 24px;
+    }
+
+    .order-product {
+        gap: 19px;
+    }
+
+    .order-product-image {
+        width: 98px;
+        height: 98px;
+    }
+
+    .order-product-name {
+        font-size: 15px;
+    }
+
+    .order-product-size {
+        font-size: 13.5px;
+    }
+}
