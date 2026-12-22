@@ -82,14 +82,14 @@ WSGI_APPLICATION = 'RonaldoShop.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'mssql',
-        'NAME': os.getenv('MSSQL_DB', 'ronaldashop'),
-        'USER': os.getenv('MSSQL_USER', 'ronaldashop_user'),
-        'PASSWORD': os.getenv('MSSQL_PASSWORD', 'ronaldashop_password'),
-        'HOST': os.getenv('MSSQL_HOST', 'localhost'),
-        'PORT': os.getenv('MSSQL_PORT', '1433'),
+        'NAME': os.getenv('DB_NAME', 'ronaldashop'),
+        'USER': os.getenv('DB_USER', 'sa'),
+        'PASSWORD': os.getenv('DB_PASSWORD', 'MyprojectPassword123!'),
+        'HOST': os.getenv('DB_HOST', 'db'),
+        'PORT': os.getenv('DB_PORT', '1433'),
         'ATOMIC_REQUESTS': True,
         'OPTIONS': {
-            'driver': os.getenv('MSSQL_DRIVER', 'ODBC Driver 17 for SQL Server'),
+            'driver': os.getenv('DB_DRIVER', 'ODBC Driver 17 for SQL Server'),
             'extra_params': 'TrustServerCertificate=yes',
         },
     }
