@@ -38,5 +38,5 @@ http://localhost:8000
 ```
 
 ### Панель админа:
-### email: ```admin@mail.ru  ```
-### password: ``` 1234 ```
+### email: ```admin```
+### password: ```123```
